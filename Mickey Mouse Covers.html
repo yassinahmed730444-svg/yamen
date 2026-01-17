@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mickey Mouse Covers</title>
+    <style>
+        :root{--primary:#2563eb;--secondary:#8b5cf6;--dark:#0f172a;--light:#f8fafc;--accent:#10b981}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;color:#fff}
+        header{background:rgba(15,23,42,0.95);backdrop-filter:blur(10px);padding:16px 20px;box-shadow:0 4px 20px rgba(0,0,0,0.3);display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+        .brand{font-weight:800;font-size:22px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .nav-links{display:flex;gap:20px;margin-left:20px}
+        .nav-links a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;opacity:0.9;transition:opacity 0.2s}
+        .nav-links a:hover{opacity:1}
+        .cart-icon{margin-left:auto;position:relative;cursor:pointer;font-size:24px}
+        .cart-count{position:absolute;top:-8px;right:-8px;background:#FF0000;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+        .lang-switch{display:flex;gap:8px;margin-left:20px}
+        .lang-switch button{background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);border-radius:10px;padding:8px 14px;font-size:16px;cursor:pointer;transition:all 0.2s;color:#fff}
+        .lang-switch button:hover{background:rgba(255,255,255,0.2)}
+        .container{max-width:1200px;margin:20px auto;padding:0 20px}
+        .toolbar{display:flex;gap:16px;padding:20px;background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border-radius:16px;border:1px solid rgba(255,255,255,0.2);margin-bottom:24px;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+        .toolbar select{padding:10px 16px;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.95);color:#0f172a;font-weight:600;font-size:14px;cursor:pointer}
+        .toolbar label{display:block;font-size:13px;margin-bottom:6px;font-weight:600;opacity:0.9}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+        .card{background:rgba(255,255,255,0.95);border-radius:20px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,0.2);cursor:pointer;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.3);transition:transform 0.2s ease}
+        .card:hover{transform:scale(1.02)}
+        .thumb{overflow:hidden;border-radius:14px;background:#f8fafc}
+        .thumb img{width:100%;height:240px;object-fit:contain;display:block;background:#fff}
+        .meta{padding:16px 4px 4px 4px;display:flex;flex-direction:column;gap:10px}
+        .title{font-weight:700;font-size:17px;color:var(--dark)}
+        .price{font-weight:800;font-size:22px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .actions{margin-top:auto;display:flex;gap:8px}
+        .btn{flex:1;padding:12px 20px;border-radius:12px;border:none;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;font-weight:700;font-size:14px;cursor:pointer;transition:opacity 0.2s}
+        .btn:hover{opacity:0.9}
+        .btn-cart{background:#10b981}
+        .drawer{position:fixed;right:0;top:0;width:100%;max-width:420px;height:100%;background:rgba(15,23,42,0.98);backdrop-filter:blur(20px);box-shadow:-20px 0 60px rgba(0,0,0,0.5);transform:translateX(110%);transition:transform 0.3s ease;padding:24px;z-index:200;overflow:auto;border-left:2px solid rgba(102,126,234,0.5)}
+        .drawer.open{transform:translateX(0)}
+        .drawer h3{margin:0 0 16px 0;font-size:26px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .drawer label{display:block;font-size:14px;margin:12px 0 6px 0;font-weight:600;opacity:0.9}
+        .drawer input,.drawer select,.drawer textarea{width:100%;padding:12px;border-radius:10px;border:2px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#000;font-family:inherit;font-size:14px}
+        .drawer input:focus,.drawer select:focus,.drawer textarea:focus{outline:none;border-color:rgba(102,126,234,0.8);background:rgba(255,255,255,0.95)}
+        .rect-other{border:3px dashed rgba(255,255,255,0.4);padding:20px;border-radius:16px;background:rgba(255,255,255,0.1);cursor:pointer;transition:all 0.2s;margin-top:24px}
+        .rect-other:hover{border-color:rgba(102,126,234,0.8);background:rgba(255,255,255,0.15)}
+        .rect-other div:first-child{font-weight:800;font-size:19px;margin-bottom:6px}
+        .submit-btn{width:100%;background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#fff;padding:14px 20px;border-radius:12px;border:none;font-weight:800;font-size:16px;margin-top:20px;cursor:pointer;transition:opacity 0.2s}
+        .submit-btn:hover{opacity:0.9}
+        .cancel-btn{width:100%;margin-top:10px;padding:12px 20px;border-radius:12px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:#fff;font-weight:700;cursor:pointer;transition:all 0.2s}
+        .cancel-btn:hover{background:rgba(255,255,255,0.2)}
+        img.preview{margin-top:12px;border-radius:10px;width:100%;object-fit:contain;max-height:200px;border:2px solid rgba(102,126,234,0.5)}
+        footer{text-align:center;padding:32px;margin-top:48px;background:rgba(15,23,42,0.9);border-top:2px solid rgba(102,126,234,0.3)}
+        .small-muted{font-size:13px;opacity:0.8}
+        #selectedProductInfo{margin-bottom:10px;font-weight:700;font-size:16px;padding:14px;background:rgba(102,126,234,0.2);border-radius:10px;border:1px solid rgba(102,126,234,0.4)}
+        .cart-item{background:rgba(255,255,255,0.1);padding:12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+        .cart-item-remove{background:#FF0000;color:#fff;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px}
+        @media(max-width:768px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.drawer{max-width:100%}.nav-links{display:none}}
+    </style>
+</head>
+<body>
+<header>
+    <div class="brand" data-en="Mickey Mouse Covers" data-ar="أغطية ميكي ماوس">Mickey Mouse Covers</div>
+    <div class="nav-links">
+        <a href="#" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="#" onclick="openCart();return false" data-en="Cart" data-ar="السلة">Cart</a>
+    </div>
+    <div class="cart-icon" onclick="openCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <div class="lang-switch">
+        <button onclick="switchLang('en')">🇬🇧</button>
+        <button onclick="switchLang('ar')">🇸🇦</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="toolbar">
+        <div>
+            <label data-en="Brand" data-ar="العلامة">Brand</label>
+            <select id="brandFilter">
+                <option value="all">Show All</option>
+                <option value="Apple">Apple</option>
+                <option value="Samsung">Samsung</option>
+                <option value="Xiaomi">Xiaomi</option>
+                <option value="Oppo">Oppo</option>
+                <option value="Realme">Realme</option>
+                <option value="Infinix">Infinix</option>
+                <option value="Huawei">Huawei</option>
+            </select>
+        </div>
+        <div>
+            <label data-en="Price" data-ar="السعر">Price</label>
+            <select id="priceFilter">
+                <option value="all">Show All</option>
+                <option value="250">250 EGP</option>
+                <option value="300">300 EGP</option>
+                <option value="350">350+ EGP</option>
+            </select>
+        </div>
+    </div>
+
+    <main>
+        <section class="grid" id="productGrid"></section>
+        <div class="rect-other" onclick="openDrawer('other')">
+            <div data-en="Other Phones" data-ar="هواتف أخرى">Other Phones</div>
+            <div class="small-muted" data-en="Click to enter your phone details" data-ar="انقر لإدخال تفاصيل هاتفك">Click to enter your phone details</div>
+        </div>
+    </main>
+</div>
+
+<aside class="drawer" id="orderDrawer">
+    <h3 data-en="Place Order" data-ar="إرسال الطلب">Place Order</h3>
+    <div id="selectedProductInfo"></div>
+    <form id="orderForm">
+        <label data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+        <input id="custName" required>
+        <label data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
+        <input id="custPhone" required>
+        <label data-en="Address" data-ar="العنوان">Address</label>
+        <textarea id="custAddress" rows="3" required></textarea>
+        <div id="mapContainer" style="display:none;margin-top:12px;border-radius:10px;overflow:hidden;border:2px solid rgba(102,126,234,0.5)">
+            <iframe id="mapFrame" width="100%" height="200" style="border:0" loading="lazy"></iframe>
+        </div>
+        <label data-en="Phone Model" data-ar="نوع الهاتف">Phone Model</label>
+        <select id="phoneModelSelect" onchange="toggleOther(this.value)">
+            <option value="">-- Select --</option>
+            <option>iPhone 11 Pro Max</option>
+            <option>iPhone 12 Pro Max</option>
+            <option>iPhone 13 Pro Max</option>
+            <option>iPhone 14 Pro Max</option>
+            <option>iPhone 15 Pro Max</option>
+            <option>iPhone 16 Pro Max</option>
+            <option>iPhone 17 Pro Max</option>
+            <option>Galaxy S23</option>
+            <option>Galaxy S22</option>
+            <option>Galaxy S21</option>
+            <option>Galaxy S20</option>
+            <option>Galaxy A54</option>
+            <option>Galaxy A34</option>
+            <option>Galaxy A14</option>
+            <option value="Other">Other</option>
+            <option value="أخرى">أخرى</option>
+        </select>
+        <div id="otherBox" style="display:none">
+            <label data-en="Type your phone model" data-ar="اكتب نوع هاتفك">Type your phone model</label>
+            <input id="otherInput">
+        </div>
+        <div style="margin-top:16px">
+            <label data-en="Add Image" data-ar="أضف صورة">Add Image</label>
+            <input type="file" id="orderImage" accept="image/*">
+            <img id="imagePreview" class="preview" style="display:none">
+        </div>
+        <button type="submit" class="submit-btn" data-en="Checkout" data-ar="إتمام الطلب">Checkout</button>
+        <button type="button" onclick="closeDrawer()" class="cancel-btn" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+    </form>
+</aside>
+
+<aside class="drawer" id="cartDrawer">
+    <h3 data-en="Shopping Cart" data-ar="سلة التسوق">Shopping Cart</h3>
+    <div id="cartItems"></div>
+    <div style="margin-top:20px;padding-top:16px;border-top:2px solid rgba(255,255,255,0.2)">
+        <div style="display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:16px">
+            <span data-en="Total:" data-ar="المجموع:">Total:</span>
+            <span id="cartTotal">0 EGP</span>
+        </div>
+        <button onclick="proceedToCheckout()" class="submit-btn" data-en="Proceed to Checkout" data-ar="إتمام الشراء">Proceed to Checkout</button>
+        <button type="button" onclick="closeCart()" class="cancel-btn" data-en="Continue Shopping" data-ar="متابعة التسوق">Continue Shopping</button>
+    </div>
+</aside>
+
+<footer>
+    <div data-en="© 2026 Mickey Mouse Covers" data-ar="© 2026 أغطية ميكي ماوس">© 2026 Mickey Mouse Covers</div>
+    <div data-en="Contact: Messenger" data-ar="تواصل عبر ماسنجر" style="margin-top:6px;opacity:0.8">Contact: Messenger</div>
+</footer>
+
+<script>
+    const PRODUCTS=[
+        {id:1,brand:'Apple',title:'iPhone 11 Pro Max',price:300,img:'https://dummyimage.com/400x500/000/fff&text=iPhone+11+Pro+Max'},
+        {id:2,brand:'Apple',title:'iPhone 12 Pro Max',price:320,img:'https://dummyimage.com/400x500/1a365d/fff&text=iPhone+12+Pro+Max'},
+        {id:3,brand:'Apple',title:'iPhone 13 Pro Max',price:340,img:'https://dummyimage.com/400x500/5a67d8/fff&text=iPhone+13+Pro+Max'},
+        {id:4,brand:'Apple',title:'iPhone 14 Pro Max',price:360,img:'https://dummyimage.com/400x500/553c9a/fff&text=iPhone+14+Pro+Max'},
+        {id:5,brand:'Apple',title:'iPhone 15 Pro Max',price:380,img:'https://dummyimage.com/400x500/3182ce/fff&text=iPhone+15+Pro+Max'},
+        {id:6,brand:'Apple',title:'iPhone 16 Pro Max',price:400,img:'https://dummyimage.com/400x500/805ad5/fff&text=iPhone+16+Pro+Max'},
+        {id:7,brand:'Apple',title:'iPhone 17 Pro Max',price:420,img:'https://dummyimage.com/400x500/d69e2e/fff&text=iPhone+17+Pro+Max'},
+        {id:8,brand:'Samsung',title:'Galaxy S23',price:350,img:'https://dummyimage.com/400x500/744210/fff&text=Galaxy+S23'},
+        {id:9,brand:'Samsung',title:'Galaxy S22',price:330,img:'https://dummyimage.com/400x500/2c7a7b/fff&text=Galaxy+S22'},
+        {id:10,brand:'Samsung',title:'Galaxy S21',price:310,img:'https://dummyimage.com/400x500/2f855a/fff&text=Galaxy+S21'},
+        {id:11,brand:'Samsung',title:'Galaxy S20',price:290,img:'https://dummyimage.com/400x500/2b6cb0/fff&text=Galaxy+S20'},
+        {id:12,brand:'Samsung',title:'Galaxy A54',price:250,img:'https://dummyimage.com/400x500/4a5568/fff&text=Galaxy+A54'},
+        {id:13,brand:'Samsung',title:'Galaxy A34',price:230,img:'https://dummyimage.com/400x500/718096/fff&text=Galaxy+A34'},
+        {id:14,brand:'Samsung',title:'Galaxy A14',price:200,img:'https://dummyimage.com/400x500/a0aec0/000&text=Galaxy+A14'},
+        {id:15,brand:'Xiaomi',title:'POCO C85 5G',price:280,img:'https://dummyimage.com/400x500/c53030/fff&text=POCO+C85'},
+        {id:16,brand:'Xiaomi',title:'POCO F8 Pro',price:360,img:'https://dummyimage.com/400x500/e53e3e/fff&text=POCO+F8+Pro'},
+        {id:17,brand:'Xiaomi',title:'POCO F8 Ultra',price:380,img:'https://dummyimage.com/400x500/9b2c2c/fff&text=POCO+F8+Ultra'},
+        {id:18,brand:'Xiaomi',title:'Redmi K90',price:340,img:'https://dummyimage.com/400x500/dd6b20/fff&text=Redmi+K90'},
+        {id:19,brand:'Xiaomi',title:'Redmi K90 Pro Max',price:370,img:'https://dummyimage.com/400x500/c05621/fff&text=Redmi+K90+Pro'},
+        {id:20,brand:'Xiaomi',title:'Xiaomi 17 Series',price:400,img:'https://dummyimage.com/400x500/975a16/fff&text=Xiaomi+17'},
+        {id:21,brand:'Xiaomi',title:'Xiaomi 15T Pro',price:350,img:'https://dummyimage.com/400x500/d69e2e/000&text=Xiaomi+15T+Pro'},
+        {id:22,brand:'Xiaomi',title:'Xiaomi 15T',price:320,img:'https://dummyimage.com/400x500/ecc94b/000&text=Xiaomi+15T'},
+        {id:23,brand:'Xiaomi',title:'Redmi 15C 5G',price:270,img:'https://dummyimage.com/400x500/f6ad55/000&text=Redmi+15C'},
+        {id:24,brand:'Oppo',title:'OPPO A6 Pro 5G',price:290,img:'https://dummyimage.com/400x500/0694a2/fff&text=OPPO+A6+Pro'},
+        {id:25,brand:'Oppo',title:'OPPO K13x 5G',price:310,img:'https://dummyimage.com/400x500/0987a0/fff&text=OPPO+K13x'},
+        {id:26,brand:'Oppo',title:'OPPO K13 Turbo 5G',price:330,img:'https://dummyimage.com/400x500/086f83/fff&text=OPPO+K13+Turbo'},
+        {id:27,brand:'Oppo',title:'OPPO F31 5G',price:300,img:'https://dummyimage.com/400x500/0c4a6e/fff&text=OPPO+F31'},
+        {id:28,brand:'Oppo',title:'OPPO F31 Pro 5G',price:320,img:'https://dummyimage.com/400x500/075985/fff&text=OPPO+F31+Pro'},
+        {id:29,brand:'Oppo',title:'OPPO F31 Pro+ 5G',price:340,img:'https://dummyimage.com/400x500/0369a1/fff&text=OPPO+F31+Pro+'},
+        {id:30,brand:'Oppo',title:'OPPO Reno14 5G',price:330,img:'https://dummyimage.com/400x500/0284c7/fff&text=OPPO+Reno14'},
+        {id:31,brand:'Oppo',title:'OPPO Reno14 Pro 5G',price:350,img:'https://dummyimage.com/400x500/0ea5e9/fff&text=Reno14+Pro'},
+        {id:32,brand:'Oppo',title:'OPPO Find X9',price:400,img:'https://dummyimage.com/400x500/38bdf8/000&text=Find+X9'},
+        {id:33,brand:'Oppo',title:'OPPO Find X9 Pro',price:420,img:'https://dummyimage.com/400x500/7dd3fc/000&text=Find+X9+Pro'},
+        {id:34,brand:'Realme',title:'Realme GT 8 Pro',price:360,img:'https://dummyimage.com/400x500/3f6212/fff&text=Realme+GT+8+Pro'},
+        {id:35,brand:'Realme',title:'Realme GT 6T',price:320,img:'https://dummyimage.com/400x500/4d7c0f/fff&text=Realme+GT+6T'},
+        {id:36,brand:'Realme',title:'Realme 15 Series',price:300,img:'https://dummyimage.com/400x500/65a30d/fff&text=Realme+15'},
+        {id:37,brand:'Realme',title:'Realme C85 Series',price:250,img:'https://dummyimage.com/400x500/84cc16/000&text=Realme+C85'},
+        {id:38,brand:'Realme',title:'Realme Note Series',price:240,img:'https://dummyimage.com/400x500/a3e635/000&text=Realme+Note'},
+        {id:39,brand:'Infinix',title:'Infinix Note 50 Series',price:280,img:'https://dummyimage.com/400x500/7c2d12/fff&text=Note+50'},
+        {id:40,brand:'Infinix',title:'Infinix GT 20 Pro',price:310,img:'https://dummyimage.com/400x500/9a3412/fff&text=GT+20+Pro'},
+        {id:41,brand:'Infinix',title:'Infinix Hot 40 Series',price:260,img:'https://dummyimage.com/400x500/c2410c/fff&text=Hot+40'},
+        {id:42,brand:'Infinix',title:'Infinix Smart 10',price:230,img:'https://dummyimage.com/400x500/ea580c/fff&text=Smart+10'},
+        {id:43,brand:'Huawei',title:'Huawei Pura 70 Series',price:400,img:'https://dummyimage.com/400x500/5b21b6/fff&text=Pura+70'},
+        {id:44,brand:'Huawei',title:'Huawei Mate X7',price:450,img:'https://dummyimage.com/400x500/6d28d9/fff&text=Mate+X7'},
+        {id:45,brand:'Huawei',title:'Huawei Mate X5',price:420,img:'https://dummyimage.com/400x500/7c3aed/fff&text=Mate+X5'},
+        {id:46,brand:'Huawei',title:'Huawei Nova 12 Series',price:330,img:'https://dummyimage.com/400x500/8b5cf6/fff&text=Nova+12'},
+        {id:47,brand:'Huawei',title:'Huawei P10',price:280,img:'https://dummyimage.com/400x500/a78bfa/000&text=Huawei+P10'},
+        {id:48,brand:'Huawei',title:'Huawei Mate 10',price:290,img:'https://dummyimage.com/400x500/c4b5fd/000&text=Mate+10'},
+        {id:49,brand:'Huawei',title:'Huawei Nova 10',price:300,img:'https://dummyimage.com/400x500/ddd6fe/000&text=Nova+10'}
+    ];
+    let cart=[];
+    let selectedImageFile=null;
+    function switchLang(l){document.querySelectorAll('[data-en]').forEach(e=>{e.innerText=l==='ar'?e.getAttribute('data-ar'):e.getAttribute('data-en')});document.documentElement.dir=l==='ar'?'rtl':'ltr'}
+    function updateCartCount(){document.getElementById('cartCount').innerText=cart.length}
+    function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);if(p){cart.push(p);updateCartCount();alert('Added to cart!')}}
+    function removeFromCart(idx){cart.splice(idx,1);updateCartCount();renderCart()}
+    function renderCart(){const c=document.getElementById('cartItems');if(!cart.length){c.innerHTML='<div style="text-align:center;padding:40px;opacity:0.7">Your cart is empty</div>';document.getElementById('cartTotal').innerText='0 EGP';return}c.innerHTML='';let total=0;cart.forEach((p,i)=>{total+=p.price;c.innerHTML+=`<div class="cart-item"><div><div style="font-weight:700">${p.title}</div><div style="font-size:14px;opacity:0.8">${p.price} EGP</div></div><button class="cart-item-remove" onclick="removeFromCart(${i})">Remove</button></div>`});document.getElementById('cartTotal').innerText=total+' EGP'}
+    function openCart(){document.getElementById('cartDrawer').classList.add('open');renderCart()}
+    function closeCart(){document.getElementById('cartDrawer').classList.remove('open')}
+    function proceedToCheckout(){if(!cart.length){alert('Your cart is empty');return}closeCart();openDrawer('checkout')}
+    function renderProducts(){const g=document.getElementById('productGrid'),b=document.getElementById('brandFilter').value,p=document.getElementById('priceFilter').value;let list=PRODUCTS.slice();if(b&&b!=='all')list=list.filter(x=>x.brand===b);if(p&&p!=='all'){if(p==='250')list=list.filter(x=>x.price<=250);else if(p==='300')list=list.filter(x=>x.price>250&&x.price<=300);else if(p==='350')list=list.filter(x=>x.price>300)}g.innerHTML='';if(!list.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px">No products found</div>';return}if(b==='all'){const grouped={};list.forEach(x=>{if(!grouped[x.brand])grouped[x.brand]=[];grouped[x.brand].push(x)});Object.keys(grouped).sort().forEach(bn=>{const h=document.createElement('div');h.style.cssText='grid-column:1/-1;font-size:28px;font-weight:800;margin-top:24px;margin-bottom:12px;color:#0f172a;background:linear-gradient(135deg,rgba(255,255,255,0.95),rgba(255,255,255,0.85));padding:16px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);border-left:5px solid #667eea';h.innerText=bn;g.appendChild(h);grouped[bn].forEach(x=>g.appendChild(createCard(x)))})}else list.forEach(x=>g.appendChild(createCard(x)))}
+    function createCard(p){const c=document.createElement('article');c.className='card';c.innerHTML=`<div class="thumb"><img src="${p.img}" alt="${p.title}"></div><div class="meta"><div class="title">${p.title}</div><div class="price">${p.price} EGP</div><div class="actions"><button class="btn" onclick="openDrawer(${p.id});event.stopPropagation()">Order</button><button class="btn btn-cart" onclick="addToCart(${p.id});event.stopPropagation()">Add to Cart</button></div></div>`;return c}
+    function openDrawer(id){const d=document.getElementById('orderDrawer'),info=document.getElementById('selectedProductInfo'),sel=document.getElementById('phoneModelSelect');if(id==='other'){info.innerText='Custom phone order';sel.value='Other';document.getElementById('otherBox').style.display='block'}else if(id==='checkout'){info.innerText='Checkout - '+cart.length+' items in cart'}else{const p=PRODUCTS.find(x=>x.id===id);if(p){info.innerText=p.title+' — '+p.price+' EGP';let matched=false;for(const opt of sel.options){if(opt.value===p.title){sel.value=p.title;matched=true;break}}if(!matched){sel.value='Other';document.getElementById('otherBox').style.display='block';document.getElementById('otherInput').value=p.title}else document.getElementById('otherBox').style.display='none'}}d.classList.add('open')}
+    function closeDrawer(){document.getElementById('orderDrawer').classList.remove('open')}
+    function toggleOther(v){document.getElementById('otherBox').style.display=(v==='Other'||v==='أخرى')?'block':'none'}
+    document.getElementById('orderImage').addEventListener('change',function(){const f=this.files?.[0],p=document.getElementById('imagePreview');p.style.display='none';selectedImageFile=null;if(f){const r=new FileReader();r.onload=e=>{p.src=e.target.result;p.style.display='block';selectedImageFile=f};r.readAsDataURL(f)}});
+    let addressTimeout;
+    document.getElementById('custAddress').addEventListener('input',function(){const a=this.value.trim(),m=document.getElementById('mapContainer'),f=document.getElementById('mapFrame');clearTimeout(addressTimeout);if(a.length<5){m.style.display='none';return}addressTimeout=setTimeout(()=>{f.src='https://maps.google.com/maps?q='+encodeURIComponent(a+', Egypt')+'&output=embed';m.style.display='block'},800)});
+    document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();const n=document.getElementById('custName').value.trim(),ph=document.getElementById('custPhone').value.trim(),ad=document.getElementById('custAddress').value.trim(),ms=document.getElementById('phoneModelSelect').value,om=document.getElementById('otherInput').value.trim(),mod=(ms==='Other'||ms==='أخرى'||!ms)?om:ms,pt=document.getElementById('selectedProductInfo').innerText;if(!n||!ph||!ad){alert('Please fill name, phone and address');return}window.orderData={name:n,phone:ph,address:ad,model:mod,productText:pt,hasImage:!!selectedImageFile,cart:cart.slice()};closeDrawer();showReceipt(n,ph,ad,mod,pt)});
+    document.getElementById('brandFilter').addEventListener('change',renderProducts);
+    document.getElementById('priceFilter').addEventListener('change',renderProducts);
+    function showReceipt(name,phone,address,model,productText){const modal=document.createElement('div');modal.id='receiptModal';modal.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto';const now=new Date();const dateStr=now.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});const timeStr=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});const orderNum='MM'+Date.now().toString().slice(-8);let cartHTML='';let total=0;if(cart.length>0){cart.forEach(p=>{total+=p.price;cartHTML+=`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(102,126,234,0.1)"><span style="color:#666">${p.title}</span><span style="font-weight:700;color:#0f172a">${p.price} EGP</span></div>`})}modal.innerHTML=`<div style="max-width:450px;width:100%;max-height:90vh;overflow:auto;padding:10px"><div style="text-align:center;margin-bottom:15px;transform:scale(0.85)"><div style="width:100px;height:100px;position:relative;display:inline-block;margin:0 auto"><div style="width:100%;height:100%;background:#000;border-radius:50%;position:relative;box-shadow:0 10px 40px rgba(0,0,0,0.5)"><div style="width:45%;height:45%;background:#000;border-radius:50%;position:absolute;top:-15%;left:-20%;box-shadow:0 5px 20px rgba(0,0,0,0.4)"></div><div style="width:45%;height:45%;background:#000;border-radius:50%;position:absolute;top:-15%;right:-20%;box-shadow:0 5px 20px rgba(0,0,0,0.4)"></div><div style="width:100%;height:55%;background:#FF0000;position:absolute;bottom:0;border-radius:0 0 50% 50%"><div style="width:18%;height:30%;background:#FFD700;border-radius:50%;position:absolute;bottom:15%;left:25%"></div><div style="width:18%;height:30%;background:#FFD700;border-radius:50%;position:absolute;bottom:15%;right:25%"></div></div></div></div><div style="background:#fff;border-radius:20px;padding:15px 20px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,0.3);border:3px solid #000;position:relative"><div style="position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:15px solid #000"></div><div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:12px solid #fff"></div><p style="margin:0;font-size:16px;font-weight:700;color:#000;text-align:center">📸 Please take a screenshot!<br><span style="font-size:14px;opacity:0.8">Then click Continue to send your order</span></p></div></div><div style="background:linear-gradient(135deg,#fff 0%,#f8f9fa 100%);border-radius:20px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,0.5);border:3px solid #667eea"><div style="text-align:center;border-bottom:3px dashed #667eea;padding-bottom:20px;margin-bottom:20px"><h2 style="margin:0 0 5px 0;font-size:28px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Mickey Mouse Covers</h2><p style="margin:0;color:#666;font-size:14px">Order Receipt</p><p style="margin:8px 0 0 0;color:#999;font-size:13px">${dateStr} • ${timeStr}</p></div><div style="text-align:center;margin-bottom:20px"><div style="display:inline-block;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:10px 20px;border-radius:12px;font-weight:800;font-size:18px;box-shadow:0 4px 15px rgba(102,126,234,0.4)">Order #${orderNum}</div></div><div style="background:rgba(102,126,234,0.05);border-radius:12px;padding:15px;margin-bottom:15px;border:2px solid rgba(102,126,234,0.2)"><p style="margin:0;font-weight:700;font-size:18px;color:#0f172a">${productText}</p><p style="margin:8px 0 0 0;color:#666;font-size:14px">📱 Model: ${model}</p></div>${cartHTML?`<div style="margin-bottom:15px"><div style="font-weight:700;font-size:16px;color:#0f172a;margin-bottom:10px">Cart Items:</div>${cartHTML}<div style="display:flex;justify-content:space-between;padding-top:12px;margin-top:12px;border-top:2px solid rgba(102,126,234,0.3);font-size:18px;font-weight:800"><span>Total:</span><span style="color:#667eea">${total} EGP</span></div></div>`:''}><div style="border-top:2px dashed #e2e8f0;padding-top:15px;margin-top:15px"><div style="margin-bottom:10px"><span style="color:#666;font-size:14px">👤 Name:</span><span style="font-weight:700;color:#0f172a;margin-left:8px;font-size:15px">${name}</span></div><div style="margin-bottom:10px"><span style="color:#666;font-size:14px">📞 Phone:</span><span style="font-weight:700;color:#0f172a;margin-left:8px;font-size:15px">${phone}</span></div><div><span style="color:#666;font-size:14px">🏠 Address:</span><span style="font-weight:700;color:#0f172a;margin-left:8px;font-size:15px">${address}</span></div></div><div style="text-align:center;margin-top:20px;padding-top:15px;border-top:2px dashed #e2e8f0"><p style="margin:0;font-size:12px;color:#999"></p><p style="margin:5px 0 0 0;font-size:12px;color:#999">Thank you for your order! 🎉</p></div></div><button onclick="sendToMessenger()" style="width:100%;margin-top:20px;background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#fff;padding:18px;border-radius:16px;border:none;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 8px 25px rgba(16,185,129,0.4);font-family:inherit">✅ Continue to Messenger</button></div>`;document.body.appendChild(modal)}
+    function sendToMessenger(){const d=window.orderData;let msg='New order from Mickey Mouse Covers:\n'+d.productText+'\nModel: '+d.model+'\nName: '+d.name+'\nPhone: '+d.phone+'\nAddress: '+d.address;if(d.cart.length>0){msg+='\n\nCart Items:\n';d.cart.forEach(p=>msg+=p.title+' - '+p.price+' EGP\n');let total=0;d.cart.forEach(p=>total+=p.price);msg+='\nTotal: '+total+' EGP'}if(d.hasImage)msg+='\n\nNote: Customer selected an image';window.open('https://m.me/yamen.ahmed.285532?text='+encodeURIComponent(msg),'_blank');if(d.hasImage)setTimeout(()=>alert('You selected an image. Please attach it in Messenger before sending.'),600);document.getElementById('receiptModal').remove();cart=[];updateCartCount()}
+    renderProducts();
+</script>
+</body>
+</html>
